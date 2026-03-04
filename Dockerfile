@@ -3,7 +3,7 @@ MAINTAINER Tarik Benammar <tarik@benammar.com>
 
 #We need to install bash to easily handle arrays
 # in the entrypoint.sh script
-RUN apk add --update bash \
+RUN apt-get update && apt-get install -y \
   certbot \
   openssl openssl-dev ca-certificates \
   fail2ban
@@ -27,6 +27,7 @@ RUN mkdir -p /etc/letsencrypt/webrootauth
 COPY entrypoint.sh /opt/entrypoint.sh
 ADD templates /templates
 
-EXPOSE 80 443
+# There is an expose in nginx:alpine image
+# EXPOSE 80 443
 
 ENTRYPOINT ["/opt/entrypoint.sh"]
